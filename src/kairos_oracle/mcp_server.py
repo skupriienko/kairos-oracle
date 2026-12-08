@@ -1,4 +1,4 @@
-"""MCP 2026-07-28 stdio JSON-RPC 2.0 server for kairos-gracian-strategem-oracle."""
+"""MCP 2026-07-28 stdio JSON-RPC 2.0 server for kairos-oracle."""
 
 from __future__ import annotations
 
@@ -6,7 +6,7 @@ import json
 import sys
 from typing import Any, BinaryIO
 
-from kairos_gracian_strategem_oracle.engine import (
+from kairos_oracle.engine import (
     ENGINE_VERSION,
     compute_canonical_receipt,
     consult_gracian_oracle,
@@ -14,8 +14,8 @@ from kairos_gracian_strategem_oracle.engine import (
     simulate_kairos_window,
     verify_canonical_receipt,
 )
-from kairos_gracian_strategem_oracle.license_guard import LicenseError, require_license
-from kairos_gracian_strategem_oracle.models import StrategosOption
+from kairos_oracle.license_guard import LicenseError, require_license
+from kairos_oracle.models import StrategosOption
 
 MCP_PROTOCOL_VERSION = "2026-07-28"
 MAX_MESSAGE_BYTES = 4 * 1024 * 1024  # 4 MiB frame guard
@@ -134,7 +134,7 @@ def handle_jsonrpc_request(request: dict[str, Any]) -> dict[str, Any] | None:
                 "protocolVersion": MCP_PROTOCOL_VERSION,
                 "capabilities": {"tools": {"listChanged": False}},
                 "serverInfo": {
-                    "name": "kairos-gracian-strategem-oracle-mcp",
+                    "name": "kairos-oracle-mcp",
                     "version": ENGINE_VERSION,
                 },
             },

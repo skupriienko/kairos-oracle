@@ -6,19 +6,19 @@ from pathlib import Path
 
 import pytest
 
-from kairos_gracian_strategem_oracle.engine import (
+from kairos_oracle.engine import (
     compute_canonical_receipt,
     consult_gracian_oracle,
     score_strategos_matrix,
     simulate_kairos_window,
     verify_canonical_receipt,
 )
-from kairos_gracian_strategem_oracle.license_guard import (
+from kairos_oracle.license_guard import (
     LicenseError,
     check_license,
     require_license,
 )
-from kairos_gracian_strategem_oracle.models import StrategosOption
+from kairos_oracle.models import StrategosOption
 
 
 def test_kairos_two_way_vs_one_way_door() -> None:

@@ -2,18 +2,18 @@
 
 [project.urls]
 Homepage = "https://skupriienko.github.io/"
-Repository = "https://github.com/skupriienko/kairos-gracian-strategem-oracle"
+Repository = "https://github.com/skupriienko/kairos-oracle"
 Interactive_Lab = "https://skupriienko.github.io/#ai-lab"
-Issues = "https://github.com/skupriienko/kairos-gracian-strategem-oracle/issues"
+Issues = "https://github.com/skupriienko/kairos-oracle/issues"
 
 [build-system]
 requires = ["setuptools>=61.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "kairos-gracian-strategem-oracle"
-version = "0.1.0"
-description = "Zero-dependency Strategic Timing & Decision Suite: Kairos Opportune-Window Simulator + Gracian, Sun Tzu & Machiavelli Situational Decision Matrix Oracle"
+name = "kairos-oracle"
+version = "0.1.1"
+description = "Avoid irreversible premature commits or missed opportunity windows: Kairos opportune-window urgency simulator, Gracian/Sun-Tzu/Machiavelli maxim oracle, and Strategos asymmetry-risk ranker with SHA-256 receipts."
 readme = "README.md"
 authors = [
   { name = "Serhii Kupriienko", email = "61395455+skupriienko@users.noreply.github.com" }
@@ -52,14 +52,14 @@ dev = [
 ]
 
 [project.scripts]
-kairos-gracian-strategem-oracle = "kairos_gracian_strategem_oracle.cli:main"
-kairos-gracian-strategem-oracle-mcp = "kairos_gracian_strategem_oracle.mcp_server:main"
+kairos-oracle = "kairos_oracle.cli:main"
+kairos-oracle-mcp = "kairos_oracle.mcp_server:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
 
 [tool.setuptools.package-data]
-kairos_gracian_strategem_oracle = ["py.typed"]
+kairos_oracle = ["py.typed"]
 
 [tool.ruff]
 target-version = "py311"

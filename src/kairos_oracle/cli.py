@@ -1,4 +1,4 @@
-"""Command-line interface for kairos-gracian-strategem-oracle."""
+"""Command-line interface for kairos-oracle."""
 
 from __future__ import annotations
 
@@ -7,21 +7,21 @@ import json
 import sys
 from pathlib import Path
 
-from kairos_gracian_strategem_oracle.engine import (
+from kairos_oracle.engine import (
     ENGINE_VERSION,
     compute_canonical_receipt,
     consult_gracian_oracle,
     score_strategos_matrix,
     simulate_kairos_window,
 )
-from kairos_gracian_strategem_oracle.license_guard import LicenseError, require_license
-from kairos_gracian_strategem_oracle.models import StrategosOption
+from kairos_oracle.license_guard import LicenseError, require_license
+from kairos_oracle.models import StrategosOption
 
 
 def build_parser() -> argparse.ArgumentParser:
     """Build the CLI argument parser."""
     parser = argparse.ArgumentParser(
-        prog="kairos-gracian-strategem-oracle",
+        prog="kairos-oracle",
         description="Kairos Timing Simulator & Gracian/Sun-Tzu/Machiavelli Oracle",
     )
     parser.add_argument("--version", action="version", version=f"%(prog)s {ENGINE_VERSION}")

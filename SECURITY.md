@@ -10,6 +10,6 @@
 
 Please report security vulnerabilities privately via GitHub Security Advisories:
 
-- https://github.com/skupriienko/kairos-gracian-strategem-oracle/security/advisories/new
+- https://github.com/skupriienko/kairos-oracle/security/advisories/new
 
 Do not open public GitHub issues for undisclosed security vulnerabilities. Include reproduction steps, affected version, and potential impact. You can expect an initial acknowledgement within 72 hours.

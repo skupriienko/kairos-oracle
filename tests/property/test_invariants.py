@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import random
 
-from kairos_gracian_strategem_oracle.engine import (
+from kairos_oracle.engine import (
     compute_canonical_receipt,
     consult_gracian_oracle,
     simulate_kairos_window,

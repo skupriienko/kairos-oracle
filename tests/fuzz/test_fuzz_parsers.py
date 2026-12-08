@@ -6,11 +6,11 @@ import io
 
 import pytest
 
-from kairos_gracian_strategem_oracle.engine import (
+from kairos_oracle.engine import (
     score_strategos_matrix,
     simulate_kairos_window,
 )
-from kairos_gracian_strategem_oracle.mcp_server import MAX_MESSAGE_BYTES, serve_stdio
+from kairos_oracle.mcp_server import MAX_MESSAGE_BYTES, serve_stdio
 
 
 def test_fuzz_kairos_out_of_bounds_raises_value_error() -> None:

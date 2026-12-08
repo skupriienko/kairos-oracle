@@ -1,4 +1,4 @@
-"""Zero-dependency commercial license guard for kairos-gracian-strategem-oracle."""
+"""Zero-dependency commercial license guard for kairos-oracle."""
 
 from __future__ import annotations
 
@@ -26,7 +26,7 @@ class LicenseStatus:
 
 def default_license_path() -> Path:
     """Return default user-scoped license key path under Path.home()."""
-    return Path.home() / ".kairos-gracian-strategem-oracle" / "license.key"
+    return Path.home() / ".kairos-oracle" / "license.key"
 
 
 def is_valid_license_format(token: str) -> bool:

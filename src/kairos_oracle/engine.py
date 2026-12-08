@@ -7,7 +7,7 @@ import hmac
 import json
 from typing import Any
 
-from kairos_gracian_strategem_oracle.models import (
+from kairos_oracle.models import (
     DoorType,
     KairosSimulation,
     StrategicMaxim,
@@ -16,7 +16,7 @@ from kairos_gracian_strategem_oracle.models import (
     TimingAction,
 )
 
-ENGINE_VERSION = "0.1.0"
+ENGINE_VERSION = "0.1.1"
 
 MAXIMS_CORPUS: tuple[StrategicMaxim, ...] = (
     StrategicMaxim(

@@ -6,8 +6,8 @@ import io
 import json
 from pathlib import Path
 
-from kairos_gracian_strategem_oracle.cli import main as cli_main
-from kairos_gracian_strategem_oracle.mcp_server import MCP_PROTOCOL_VERSION, serve_stdio
+from kairos_oracle.cli import main as cli_main
+from kairos_oracle.mcp_server import MCP_PROTOCOL_VERSION, serve_stdio
 
 
 def test_integration_cli_kairos_oracle_and_strategos(tmp_path: Path, capsys: object) -> None:

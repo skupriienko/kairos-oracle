@@ -1,11 +1,11 @@
 # Commercial License & Community Grant (`LICENSE-COMMERCIAL.md`)
 
-**Copyright (c) 2026 Serhii Kupriienko (`kairos-gracian-strategem-oracle`). All rights reserved.**
+**Copyright (c) 2026 Serhii Kupriienko (`kairos-oracle`). All rights reserved.**
 
 This repository operates under an **Open-Core Dual-Contour Model** combining an open-source core (**`Apache-2.0`**, [`LICENSE`](LICENSE)) with a commercial **Common Paper Software License Agreement (Version 1.0)** Cover Page and Strategic Advisory Additional Conditions (`$189/mo` Enterprise tier).
 
 ## 1. Permanently Open-Source Core (`Apache-2.0`)
-- Local CLI (`kairos-gracian-strategem-oracle kairos`, `oracle`, `strategos`)
+- Local CLI (`kairos-oracle kairos`, `oracle`, `strategos`)
 - Stateless Kairos timing simulator & Gracian/Sun-Tzu/Machiavelli decision engine (`engine.py`)
 - Canonical SHA-256 audit receipt generator and verifier
 

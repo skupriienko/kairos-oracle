@@ -1,60 +1,66 @@
-# kairos-gracian-strategem-oracle
+# kairos-oracle
 
-[![CI](https://github.com/skupriienko/kairos-gracian-strategem-oracle/actions/workflows/ci.yml/badge.svg)](https://github.com/skupriienko/kairos-gracian-strategem-oracle/actions/workflows/ci.yml) ![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue.svg) ![Zero Dependencies](https://img.shields.io/badge/dependencies-0%20runtime-brightgreen.svg) ![MCP 2026-07-28](https://img.shields.io/badge/MCP-2026--07--28-purple.svg) ![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-green.svg) [![Try Live](https://img.shields.io/badge/Try%20Live-skupriienko.github.io%2F%23ai--lab-teal.svg)](https://skupriienko.github.io/#ai-lab)
+[![CI](https://github.com/skupriienko/kairos-oracle/actions/workflows/ci.yml/badge.svg)](https://github.com/skupriienko/kairos-oracle/actions/workflows/ci.yml) ![Version v0.1.1](https://img.shields.io/badge/version-v0.1.1-blue.svg) ![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-3776AB.svg) ![Zero Dependencies](https://img.shields.io/badge/dependencies-0%20runtime-2ea44f.svg) ![MCP 2026-07-28](https://img.shields.io/badge/MCP-2026--07--28-6f42c1.svg) ![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-green.svg) [![Try Live](https://img.shields.io/badge/Try%20Live-skupriienko.github.io%2F%23ai--lab-ff69b4.svg)](https://skupriienko.github.io/#ai-lab)
 
-Zero-dependency strategic timing and decision suite: Kairos opportune-window simulator plus Gracian, Sun Tzu, and Machiavelli situational decision matrix oracle.
-
-## Why It Exists
-
-Sound strategies fail when executed at the wrong tempo or without asymmetric payoff modeling. `kairos-gracian-strategem-oracle` combines deterministic timing simulation with classical strategic maxims and cryptographic decision receipts.
-
-## First-Principles Architecture
-
-- **Kairos Opportune-Window Simulator (`engine.py`)**: Models readiness, competitive pressure, and window decay (`simulate_kairos_window`) to pinpoint optimal action windows (`KairosSimulation`).
-- **Gracian / Sun Tzu / Machiavelli Oracle**: Queries a curated `MAXIMS_CORPUS` (`consult_gracian_oracle`) matched to situational parameters.
-- **Strategos Decision Matrix Scorer**: Evaluates `StrategosOption` alternatives (`score_strategos_matrix`) and signs outputs with canonical SHA-256 receipts (`compute_canonical_receipt`, `verify_canonical_receipt`).
+Avoid irreversible premature commits or missed opportunity windows: Kairos opportune-window urgency simulator, Gracian/Sun-Tzu/Machiavelli maxim oracle, and Strategos asymmetry-risk ranker with SHA-256 receipts.
 
 ## Installation
 
 ```bash
-pip install "git+https://github.com/skupriienko/kairos-gracian-strategem-oracle.git"
+pip install -e .
 ```
 
-## CLI Quickstart
+## Quickstart
 
-Available subcommands: `kairos`, `oracle`, `strategos`
+Run the verified quickstart script:
 
 ```bash
-kairos-gracian-strategem-oracle --help
-kairos-gracian-strategem-oracle kairos --help
+python examples/quickstart.py
+kairos-oracle --help
 ```
-
-## Python API Quickstart
 
 ```python
-from kairos_gracian_strategem_oracle import simulate_kairos_window, consult_gracian_oracle
+"""Quickstart example for kairos-oracle."""
+from kairos_oracle import (
+    StrategosOption,
+    consult_gracian_oracle,
+    score_strategos_matrix,
+    simulate_kairos_window,
+)
 
-sim = simulate_kairos_window(readiness=0.82, window_decay=0.15, horizon=10)
-print(sim)
+sim = simulate_kairos_window(window_decay=0.8, info_gain=0.2, reversibility=0.7)
+assert sim.net_action_score is not None
+
+maxims = consult_gracian_oracle(("timing", "leverage"), top_k=2)
+assert len(maxims) <= 2
+
+rep = score_strategos_matrix((
+    StrategosOption("opt1", "Canary rollout", payoff=8.0, asymmetry_bonus=3.0, irreversibility_risk=1.0),
+    StrategosOption("opt2", "Big bang cutover", payoff=8.0, asymmetry_bonus=0.5, irreversibility_risk=7.0),
+))
+assert rep.best_option_id == "opt1"
+print("kairos-oracle quickstart OK:", sim.recommended_action, rep.best_option_id)
 ```
 
-## MCP Server Configuration
+## Technical Architecture & Specialist Reference
 
-Expose this toolkit over stdio JSON-RPC 2.0 (`MCP 2026-07-28`) via `kairos-gracian-strategem-oracle-mcp`.
+See [docs/spec.md](docs/spec.md) for the full specification.
 
-Available MCP tools: `simulate_kairos_window`, `consult_gracian_oracle`, `score_strategos_matrix`, `verify_decision_receipt`
+| Component | Responsibility |
+| :--- | :--- |
+| `engine.py` | `simulate_kairos_window`, `consult_gracian_oracle`, `score_strategos_matrix`, `compute_canonical_receipt`, `verify_canonical_receipt`. |
+| `models.py` | Typed enums and dataclasses (`DoorType`, `TimingAction`, `KairosSimulation`, `StrategicMaxim`, `StrategosOption`, `StrategosReport`). |
+| `cli.py` & `mcp_server.py` | CLI (`kairos`, `oracle`, `strategos`) and MCP server. |
 
-```json
-{
-  "mcpServers": {
-    "kairos-gracian-strategem-oracle": {
-      "command": "kairos-gracian-strategem-oracle-mcp",
-      "args": []
-    }
-  }
-}
-```
+- **CLI subcommands:** `kairos`, `oracle`, `strategos`
+- **MCP server:** `kairos-oracle-mcp` (stdio JSON-RPC 2.0)
 
-## License
+## When NOT to Use
 
-Licensed under **Apache-2.0** for open-source and Community Seed use (free for organizations with `<200` employees and `<$10M` annual revenue). See [LICENSE](LICENSE) and [LICENSE-COMMERCIAL.md](LICENSE-COMMERCIAL.md) for commercial SLA and enterprise licensing terms.
+- You need real-time financial market pricing, real-options Black-Scholes PDEs, or automated trading.
+- You want an LLM-based freeform advisor rather than deterministic maxim matching and scoring.
+- You require persistent audit-log storage.
+
+## Maintainer
+
+Serhii Kupriienko (@skupriienko) — https://github.com/skupriienko · https://skupriienko.github.io/

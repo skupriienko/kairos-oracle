@@ -2,12 +2,12 @@
 
 from __future__ import annotations
 
-from kairos_gracian_strategem_oracle.engine import (
+from kairos_oracle.engine import (
     compute_canonical_receipt,
     score_strategos_matrix,
     simulate_kairos_window,
 )
-from kairos_gracian_strategem_oracle.models import StrategosOption
+from kairos_oracle.models import StrategosOption
 
 
 def test_mutation_reversibility_flip_changes_door_type() -> None:

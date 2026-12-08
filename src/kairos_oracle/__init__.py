@@ -1,6 +1,6 @@
 """Kairos Strategic Timing & Gracian/Sun-Tzu/Machiavelli Decision Oracle."""
 
-from kairos_gracian_strategem_oracle.engine import (
+from kairos_oracle.engine import (
     ENGINE_VERSION,
     MAXIMS_CORPUS,
     compute_canonical_receipt,
@@ -9,13 +9,13 @@ from kairos_gracian_strategem_oracle.engine import (
     simulate_kairos_window,
     verify_canonical_receipt,
 )
-from kairos_gracian_strategem_oracle.license_guard import (
+from kairos_oracle.license_guard import (
     LicenseError,
     LicenseStatus,
     check_license,
     require_license,
 )
-from kairos_gracian_strategem_oracle.models import (
+from kairos_oracle.models import (
     DoorType,
     KairosSimulation,
     StrategicMaxim,
@@ -43,3 +43,5 @@ __all__ = [
     "simulate_kairos_window",
     "verify_canonical_receipt",
 ]
+
+__version__ = "0.1.1"
