@@ -16,7 +16,7 @@ from kairos_oracle.models import (
     TimingAction,
 )
 
-ENGINE_VERSION = "0.1.1"
+ENGINE_VERSION = "0.1.2"
 
 MAXIMS_CORPUS: tuple[StrategicMaxim, ...] = (
     StrategicMaxim(
