@@ -19,9 +19,13 @@ def test_property_kairos_net_score_equals_urgency_minus_wait() -> None:
             info_gain=rng.uniform(0.0, 1.0),
             reversibility=rng.uniform(0.0, 1.0),
         )
-        assert abs(
-            sim.net_action_score - round(sim.kairos_urgency_index - sim.option_value_of_waiting, 4)
-        ) <= 1e-4
+        assert (
+            abs(
+                sim.net_action_score
+                - round(sim.kairos_urgency_index - sim.option_value_of_waiting, 4)
+            )
+            <= 1e-4
+        )
 
 
 def test_property_oracle_respects_top_k() -> None:
