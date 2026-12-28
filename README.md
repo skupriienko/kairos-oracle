@@ -2,6 +2,11 @@
 
 [![CI](https://github.com/skupriienko/kairos-oracle/actions/workflows/ci.yml/badge.svg)](https://github.com/skupriienko/kairos-oracle/actions/workflows/ci.yml) ![Version v0.1.1](https://img.shields.io/badge/version-v0.1.1-blue.svg) ![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-3776AB.svg) ![Zero Dependencies](https://img.shields.io/badge/dependencies-0%20runtime-2ea44f.svg) ![MCP 2026-07-28](https://img.shields.io/badge/MCP-2026--07--28-6f42c1.svg) ![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-green.svg) [![Try Live](https://img.shields.io/badge/Try%20Live-skupriienko.github.io%2F%23ai--lab-ff69b4.svg)](https://skupriienko.github.io/#ai-lab)
 
+
+`kairos-oracle` is a deterministic, zero-runtime-dependency local verification engine with CLI and stdio MCP interfaces.
+
+## The Problem: Premature Commits & Missed Timing Windows
+
 Avoid irreversible premature commits or missed opportunity windows: Kairos opportune-window urgency simulator, Gracian/Sun-Tzu/Machiavelli maxim oracle, and Strategos asymmetry-risk ranker with SHA-256 receipts.
 
 ## Installation
@@ -61,6 +66,18 @@ See [docs/spec.md](docs/spec.md) for the full specification.
 
 - **CLI subcommands:** `kairos`, `oracle`, `strategos`
 - **MCP server:** `kairos-oracle-mcp` (stdio JSON-RPC 2.0)
+
+## Competitive Comparison Matrix
+
+
+| Capability | Ad-Hoc Scripts / Prompts | General Agent Frameworks | `kairos-oracle` |
+| :--- | :--- | :--- | :--- |
+| Deterministic Offline Execution | Inconsistent | Often non-deterministic | Yes (local-first, repeatable) |
+| Runtime Dependencies | Varies | Heavy SDK / LLM stacks | Zero external runtime deps |
+| CI/CD Exit-Code Gate | Manual | Custom glue required | Built-in CLI + JSON output |
+| Stdio MCP Integration | None | Adapter required | Native stdio JSON-RPC |
+| Auditability & Spec Traceability | Low | Opaque | Explicit rules & FMEA docs |
+
 
 ## When NOT to Use
 
