@@ -1,90 +1,114 @@
-# `kairos-oracle` Architecture
+# Architecture — `kairos-oracle` (`v0.1.1`)
 
-## Overview
+`kairos-oracle` is a deterministic, zero-runtime-dependency Python `3.11+` local decision-timing and asymmetry-ranking engine. It combines three complementary primitives—a **Kairos opportune-window urgency simulator**, a **Gracian / Sun-Tzu / Machiavelli maxim oracle**, and a **Strategos asymmetry-risk ranker**—sealed with canonical SHA-256 receipts and exposed over CLI (`kairos-oracle`) and stdio MCP `2026-07-28` (`kairos-oracle-mcp`).
 
-`kairos-oracle` is a deterministic, local-first engineering tool designed to run offline with zero mandatory runtime dependencies. It separates its public CLI / Python SDK / stdio MCP interface from pure evaluation logic so outputs remain reproducible in CI/CD pipelines, interactive agent harnesses, and air-gapped environments.
-
-## System Context & Dual-Plane Pipeline
+## Decision-Timing & Receipt Pipeline
 
 ```text
-  Caller (CLI | Python SDK | Stdio MCP JSON-RPC 2.0)
-                          |
-                          v
-  +--------------------------------------------------+
-  |               Input Validation Layer              |
-  |  (schema checks, bounds, safe path confinement)   |
-  +-------------------------+------------------------+
-                            |
-                            v
-  +--------------------------------------------------+
-  |              Deterministic Core Engine            |
-  |   (pure functions, repeatable scoring / gating)   |
-  +-------------------------+------------------------+
-                            |
-            +---------------+---------------+
-            v                               v
-   [Structured JSON / Exit Code]   [Human Markdown Report]
+  Timing Inputs (window_decay, info_gain, reversibility) / Tags / Options
+                                   |
+                                   v
+  +-------------------------------------------------------------------+
+  |  src/kairos_oracle/engine.py (Pure Python 3.11+ Stdlib Core)      |
+  |  1. simulate_kairos_window()   -> KairosSimulation                |
+  |  2. consult_gracian_oracle()   -> tuple[StrategicMaxim, ...]      |
+  |  3. score_strategos_matrix()   -> StrategosReport                 |
+  +-------------------------------------------------------------------+
+                                   |
+                                   v
+  +-------------------------------------------------------------------+
+  |  Canonical Receipt Engine                                         |
+  |  compute_canonical_receipt() / verify_canonical_receipt() SHA-256 |
+  +-------------------------------------------------------------------+
+                                   |
+                                   v
+  +-------------------------------------------------------------------+
+  |  cli.py (kairos | oracle | strategos) | mcp_server.py (JSON-RPC)  |
+  +-------------------------------------------------------------------+
 ```
 
-## Module Responsibilities
+## Module Breakdown (`src/kairos_oracle/`)
 
-| Layer | Responsibility | Invariant |
+| Module | Primary Symbols | Responsibility |
 | :--- | :--- | :--- |
-| CLI Entrypoint | Argument parsing, exit codes, `--json` output | Deterministic exit `0` (pass) / non-zero (fail) |
-| Python Public API | Typed immutable inputs & structured result objects | Pure functions with no hidden network calls |
-| Core Engine | Domain-specific analysis, gating, or scoring | Reproducible results for identical inputs |
-| MCP Server (where enabled) | Bounded stdio JSON-RPC 2.0 tool exposure | `shell=False`, no ambient remote egress |
+| `src/kairos_oracle/engine.py` | `simulate_kairos_window`, `consult_gracian_oracle`, `score_strategos_matrix`, `compute_canonical_receipt`, `verify_canonical_receipt` | Deterministic timing simulation, maxim matching, asymmetry-risk ranking, and SHA-256 receipt sealing |
+| `src/kairos_oracle/models.py` | `DoorType`, `TimingAction`, `KairosSimulation`, `StrategicMaxim`, `StrategosOption`, `StrategosReport` | Typed enums and dataclasses enforcing explicit schema contracts |
+| `src/kairos_oracle/cli.py` | `kairos`, `oracle`, `strategos` | Command-line interface supporting scripted CI/local invocation |
+| `src/kairos_oracle/mcp_server.py` | `kairos-oracle-mcp` | Stdio JSON-RPC 2.0 MCP server (`protocolVersion: 2026-07-28`) |
 
-## Design Invariants
+## Core Primitives
 
-1. **Zero-Egress Default:** All checks run locally without uploading user payloads to external SaaS APIs.
-2. **Fail-Closed Validation:** Malformed or incomplete inputs emit explicit diagnostic messages and non-zero exit codes rather than silent passes.
-3. **Deterministic Serialization:** JSON outputs are stable and diff-friendly for automated regression suites.
-4. **Minimal Dependency Surface:** Relying on the standard library eliminates transitive supply-chain churn and keeps cold-start latency negligible.
-5. **Clear Scope Boundaries:** Non-goals and alternatives are documented explicitly in `README.md` under `When NOT to Use`.
+### 1. Kairos Opportune-Window Simulator (`simulate_kairos_window`)
+Evaluates the tension between **`window_decay`** (cost of waiting), **`info_gain`** (value of gathering more information), and **`reversibility`** (`DoorType` classification inspired by one-way vs. two-way doors). Produces `KairosSimulation` with `net_action_score` and `recommended_action` (`TimingAction`).
 
-## Data Flow & Error Handling
+### 2. Strategic Maxim Oracle (`consult_gracian_oracle`)
+Performs deterministic tag matching (e.g., `("timing", "leverage")`) over curated Gracian, Sun-Tzu, and Machiavelli strategic maxims, returning up to `top_k` `StrategicMaxim` entries with zero LLM randomness.
 
-1. **Ingest:** Accept structured CLI flags, file paths, or JSON payloads from caller or MCP client.
-2. **Validate:** Reject invalid types, out-of-range thresholds, or unsafe paths before running domain logic.
-3. **Evaluate:** Execute deterministic rules/heuristics and record per-check pass/fail evidence.
-4. **Emit:** Return structured JSON for automation or concise Markdown/text for human review.
+### 3. Strategos Asymmetry-Risk Ranker (`score_strategos_matrix`)
+Scores competing `StrategosOption` candidates across `payoff`, `asymmetry_bonus`, and `irreversibility_risk`. For example, a canary rollout (`payoff=8.0, asymmetry_bonus=3.0, irreversibility_risk=1.0`) deterministically outranks a big-bang cutover (`payoff=8.0, asymmetry_bonus=0.5, irreversibility_risk=7.0`), returning `best_option_id == "opt1"`.
 
-## AIAG-VDA Style FMEA Table
+### 4. Canonical SHA-256 Receipts
+`compute_canonical_receipt()` and `verify_canonical_receipt()` seal decision outputs into reproducible SHA-256 digests so downstream review workflows can prove inputs and verdicts were not altered.
 
-| Failure Mode | Potential Effect | Severity | Cause | Occurrence | Detection | Mitigation |
-| :--- | :--- | :---: | :--- | :---: | :--- | :--- |
-| Malformed input payload | Runtime crash or ambiguous result | 6 | Unvalidated user/agent JSON | 4 | Input schema guard | Fail closed with actionable error message |
-| Nondeterministic output | Flaky CI/CD gates | 7 | Unsorted sets or clock/random drift | 3 | Snapshot/repeatability tests | Sort keys/outputs; avoid hidden randomness |
-| Over-scoped automation | Unwanted side effects on repo | 8 | Missing dry-run / read-only boundary | 2 | Automated test suite | Keep core pure and side-effect free |
-| Silent false negative | Defect escapes pre-flight gate | 8 | Weak threshold or skipped rule | 3 | Negative-case unit tests | Assert explicit failure cases in tests |
-| External dependency outage | Tool unusable offline | 5 | Network-bound library calls | 2 | Offline execution check | Zero runtime network dependencies |
+## Failure Modes & Effects Analysis (AIAG-VDA FMEA)
 
-## Verification & Quality Gates
+| ID | Failure Mode | Effect | S | O | D | AP | Mitigation |
+| :--- | :--- | :--- | :-: | :-: | :-: | :-: | :--- |
+| KO-01 | Used for live financial option pricing | Mispriced derivatives / capital loss | 9 | 2 | 2 | High | Document explicit non-goal; use `QuantLib` for PDEs |
+| KO-02 | Out-of-range timing parameters | Skewed `net_action_score` | 7 | 4 | 2 | Med | Typed inputs and deterministic validation in `engine.py` |
+| KO-03 | Unmatched maxim tags | Empty `consult_gracian_oracle` result | 4 | 4 | 2 | Low | Return bounded tuple (`len <= top_k`) cleanly |
+| KO-04 | Tampered decision receipt | Broken audit verification | 8 | 2 | 2 | Med | `verify_canonical_receipt()` checks SHA-256 digest |
+| KO-05 | Irreversible option disguised as reversible | Premature high-risk commit | 9 | 3 | 3 | High | Explicit `reversibility` & `irreversibility_risk` scoring |
+| KO-06 | Expected persistent audit-log storage | Missing historical records | 5 | 3 | 2 | Low | Clarify stateless design in README & ARCHITECTURE |
 
-- Unit and integration tests executed locally via `pytest`.
-- Static linting and formatting checks via `ruff check .` / `ruff format --check .`.
-- Strict documentation and contract checks verified via CI drift gates.
-- End-to-end CLI smoke test confirming deterministic exit codes and clean JSON output.
+## Operational Runbook
 
-## Operational Notes
+```bash
+# Editable install
+pip install -e .
 
-- Intended for local developer workstations, CI/CD runners, and stdio MCP agent clients.
-- Requires no background daemon, external database, or cloud account to execute core workflows.
-- When scaling to multi-tenant distributed telemetry or live production traffic switching, pair `kairos-oracle` with dedicated infrastructure services rather than stretching a local-first gate.
+# Run bundled quickstart verification script
+python examples/quickstart.py
 
-## Security & Threat Model
+# Inspect CLI subcommands: kairos, oracle, strategos
+kairos-oracle --help
+```
 
-- **Path Confinement:** File inputs are validated against explicit caller-supplied paths without shell interpolation.
-- **No Ambient Network Calls:** Core evaluation executes offline with zero outbound telemetry or hidden API requests.
-- **Bounded Resource Usage:** Deterministic single-pass algorithms prevent unbounded memory or CPU spikes.
-- **Safe Subprocess Handling:** Where optional workers exist, invocations use `shell=False` and structured JSON-over-stdio.
+## Explicit Architectural Non-Goals
 
-## Compatibility & Runtime Matrix
+- **Not Financial Pricing Software:** Does not implement Black-Scholes PDEs, stochastic volatility models, or automated trading.
+- **Not an LLM Advisor:** Uses deterministic tag matching and arithmetic scoring rather than generative prose.
+- **Not a Persistent Database:** Stateless engine; callers archive returned SHA-256 receipts externally if long-term storage is required.
 
-| Environment | Support | Notes |
-| :--- | :--- | :--- |
-| Python 3.10+ / 3.11+ | Primary | Standard library only for core execution |
-| Linux / macOS / Windows | Supported | Pure Python CLI and stdio MCP protocol |
-| CI/CD (GitHub Actions / GitLab) | Supported | Deterministic exit codes and `--json` output |
-| Air-gapped / Offline | Supported | Zero runtime network dependencies |
+## Packaging & Security Posture
+
+- Python `3.11+` with **zero external runtime dependencies**.
+- Apache-2.0 licensed (`LICENSE`).
+- Zero outbound network calls; runs safely in air-gapped CI environments.
+
+## Example Integration
+
+```python
+from kairos_oracle import (
+    StrategosOption,
+    consult_gracian_oracle,
+    score_strategos_matrix,
+    simulate_kairos_window,
+)
+
+sim = simulate_kairos_window(window_decay=0.8, info_gain=0.2, reversibility=0.7)
+maxims = consult_gracian_oracle(("timing", "leverage"), top_k=2)
+rep = score_strategos_matrix((
+    StrategosOption("opt1", "Canary rollout", payoff=8.0, asymmetry_bonus=3.0, irreversibility_risk=1.0),
+    StrategosOption("opt2", "Big bang cutover", payoff=8.0, asymmetry_bonus=0.5, irreversibility_risk=7.0),
+))
+assert rep.best_option_id == "opt1"
+```
+
+## Related Documentation
+
+- [README](../README.md)
+- [Specification](spec.md)
+- [Competitive Research](COMPETITIVE_RESEARCH.md)
+- [Quickstart Example](../examples/quickstart.py)
+- [License](../LICENSE)

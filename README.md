@@ -69,14 +69,13 @@ See [docs/spec.md](docs/spec.md) for the full specification.
 
 ## Competitive Comparison Matrix
 
-
-| Capability | Ad-Hoc Scripts / Prompts | General Agent Frameworks | `kairos-oracle` |
-| :--- | :--- | :--- | :--- |
-| Deterministic Offline Execution | Inconsistent | Often non-deterministic | Yes (local-first, repeatable) |
-| Runtime Dependencies | Varies | Heavy SDK / LLM stacks | Zero external runtime deps |
-| CI/CD Exit-Code Gate | Manual | Custom glue required | Built-in CLI + JSON output |
-| Stdio MCP Integration | None | Adapter required | Native stdio JSON-RPC |
-| Auditability & Spec Traceability | Low | Opaque | Explicit rules & FMEA docs |
+| Capability | `kairos-oracle` | `QuantLib-Python` | `scipy.optimize` | `Statsmodels` / `Arch` |
+| :--- | :---: | :---: | :---: | :---: |
+| Deterministic Offline Execution | Yes (`stdlib`) | Yes (C++ bind) | Yes (NumPy/SciPy) | Yes (NumPy/SciPy) |
+| Runtime Dependencies | Zero | Heavy C++ | NumPy + SciPy | NumPy + SciPy |
+| Opportune-Window & Door Type | Yes (`kairos`) | American options | Custom DP | No |
+| Maxim Oracle + Strategos Ranker | Yes (`oracle`, `strategos`) | No | No | No |
+| Built-In Stdio MCP Server | Yes (`kairos-oracle-mcp`) | No | No | No |
 
 
 ## When NOT to Use

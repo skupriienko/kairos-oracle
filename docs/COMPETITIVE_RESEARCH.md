@@ -1,91 +1,138 @@
-# Competitive Research: `kairos-oracle`
+# Competitive Research — `kairos-oracle` (`v0.1.1`)
 
 ## Executive Summary
 
-`kairos-oracle` occupies the **zero-dependency, deterministic, local-first** tier of the modern developer and AI-agent tooling stack. While large multi-agent orchestration frameworks and heavy SaaS platforms optimize for distributed workflows, cloud dashboards, and LLM-driven flexibility, `kairos-oracle` focuses on reproducible, auditable pre-flight checks and fast CLI/MCP integration with minimal operational overhead.
+`kairos-oracle` addresses **deterministic decision-timing, reversibility classification, and asymmetry-risk ranking** for software engineering and strategic choices—without requiring `NumPy`, `SciPy`, `QuantLib`, or an LLM API. In quantitative and algorithmic domains, optimal-stopping and real-options problems are solved using **`QuantLib-Python`**, **`scipy.optimize`**, **`Statsmodels`/`Arch`**, or reinforcement-learning environments (**`Gymnasium`**). Those tools excel at continuous-time derivatives, stochastic processes, and Monte Carlo simulation, but none package Amazon-style **One-Way / Two-Way Door** timing heuristics, deterministic strategic maxims (Gracian/Sun-Tzu/Machiavelli), and SHA-256 receipts inside a zero-dependency stdio MCP server.
 
 ## Key Research Findings
 
-1. **Zero-Toolchain & Fast CLI UX Dominates Adoption:** Modern Python developer tools led by [`astral-sh/uv`](https://github.com/astral-sh/uv) and [`astral-sh/ruff`](https://github.com/astral-sh/ruff) prove that fast, self-contained CLIs with predictable configuration and instant cold starts consistently outperform heavyweight plugin stacks.
-2. **Stdio MCP Is the Standard Local Agent Interface:** [`modelcontextprotocol/python-sdk`](https://github.com/modelcontextprotocol/python-sdk) and [FastMCP](https://gofastmcp.com/) established stdio JSON-RPC 2.0 as the de-facto contract for exposing bounded, auditable tools to coding agents without running persistent HTTP daemons.
-3. **Orchestrators vs. Deterministic Gates Are Complementary:** Frameworks such as [`langchain-ai/langgraph`](https://github.com/langchain-ai/langgraph) and [`crewAIInc/crewAI`](https://github.com/crewAIInc/crewAI) coordinate multi-step agent state, while [`microsoft/autogen`](https://github.com/microsoft/autogen) has shifted to maintenance mode. Deterministic tools like `kairos-oracle` plug in as reliable guardrails inside those graphs.
-4. **Structured Contracts Beat Ad-Hoc Prompts:** Libraries such as [`pydantic/pydantic-core`](https://github.com/pydantic/pydantic-core) and [`pydantic/pydantic-ai`](https://github.com/pydantic/pydantic-ai) show that explicit schemas and typed validation eliminate entire classes of silent drift in LLM workflows.
-5. **Reader-First Documentation Improves Adoption:** Best-in-class repositories aligned with [`standard-readme/standard-readme`](https://github.com/standard-readme/standard-readme) and [`badges/shields`](https://github.com/badges/shields) present a concise BLUF, copy-pasteable quickstart, explicit comparison matrix, and clear non-goals above the fold.
+1. **One-Way vs. Two-Way Doors Anchor Reversibility-First Timing:** Introduced in Jeff Bezos's 2015 Amazon Shareholder Letter (and paired with the **70% information rule** in 2016), sorting choices by **reversibility** (`ONE_WAY_DOOR` vs. `TWO_WAY_DOOR`) prevents organizations from stalling reversible experiments with heavy bureaucracy while still protecting against fatal irreversible bets.
+2. **Real Options Generalize the Discrete Secretary Problem:** Optimal stopping theory bridges discrete ordinal search (the classic `1/e ≈ 37%` secretary threshold rule) and continuous-time real options (exercising vs. delaying an investment under stochastic cash flows). Both yield threshold stopping rules Balancing waiting cost (`window_decay`) against information gain (`info_gain`).
+3. **`QuantLib-Python` Is the Derivatives Standard, Not a Lightweight Strategy Gate:** Backed by the open-source QuantLib community (`https://github.com/lballabio/QuantLib`), `QuantLib-Python` models American/Bermudan options (mathematically analogous to optimal stopping) via finite differences and Monte Carlo. It carries a heavy C++ compilation footprint and steep learning curve.
+4. **`NumPy` / `SciPy` Power Custom Dynamic Programming & LSM Simulators:** Teams modeling real options with Least Squares Monte Carlo (Longstaff-Schwartz) typically build custom backward-induction loops in `scipy.optimize` (`https://github.com/scipy/scipy`). This offers full numerical control but requires maintaining bespoke code and scientific dependencies.
+5. **`Statsmodels` & `Arch` Model Underlying Stochastic Processes:** Econometric libraries (`https://github.com/statsmodels/statsmodels`, `https://github.com/bashtage/arch`) fit Geometric Brownian Motion and volatility forecasts feeding real-options models, yet do not solve stopping boundaries or rank asymmetric engineering rollouts.
+6. **Canonical Receipts Prevent Post-Hoc Rationalization:** Sealing timing simulations and `StrategosReport` rankings with SHA-256 digests (`compute_canonical_receipt()`) provides deterministic tamper evidence for ADR reviews without requiring a database.
 
 ## Competitor Profiles
 
-### [`langchain-ai/langgraph`](https://github.com/langchain-ai/langgraph)
-- **Role:** Stateful graph-based agent orchestration runtime with checkpointing and human-in-the-loop interrupts.
-- **Strength:** Production-ready control flow for complex, long-running multi-agent applications.
-- **Gap vs. `kairos-oracle`:** Heavy dependency graph and runtime complexity when you only need a deterministic local check or tool.
+### 1. `QuantLib-Python` (`lballabio/QuantLib`)
+- **URL:** `https://github.com/lballabio/QuantLib`
+- **Strengths:** Industry-standard C++/Python quantitative finance library for American/Bermudan option pricing, term structures, and stochastic volatility.
+- **Limitations vs `kairos-oracle`:** Massive dependency and steep learning curve; built for financial derivatives rather than lightweight engineering timing or MCP agent workflows.
 
-### [`crewAIInc/crewAI`](https://github.com/crewAIInc/crewAI)
-- **Role:** High-level role-playing multi-agent framework and event-driven Flows.
-- **Strength:** Fast prototyping of collaborative LLM agent workflows.
-- **Gap vs. `kairos-oracle`:** Probabilistic LLM outputs are not suited for repeatable CI/CD gating without deterministic validators.
+### 2. `SciPy` (`scipy/scipy`)
+- **URL:** `https://github.com/scipy/scipy`
+- **Strengths:** Flexible numerical optimization, root finding, and Monte Carlo integration for custom backward-induction and Least Squares Monte Carlo models.
+- **Limitations vs `kairos-oracle`:** General math library with no built-in `DoorType` semantics, strategic maxim oracle, or canonical SHA-256 receipt interface.
 
-### [`astral-sh/ruff`](https://github.com/astral-sh/ruff) & [`astral-sh/uv`](https://github.com/astral-sh/uv)
-- **Role:** High-speed Rust-backed Python linter/formatter and package manager.
-- **Strength:** Orders-of-magnitude faster feedback loops with zero-config ergonomics.
-- **Relevance:** Sets the UX bar for CLI speed, exit codes, and developer trust that `kairos-oracle` follows.
+### 3. `Statsmodels` & `Arch`
+- **URLs:** `https://github.com/statsmodels/statsmodels`, `https://github.com/bashtage/arch`
+- **Strengths:** Mature time-series econometrics, GARCH volatility forecasting, and statistical hypothesis testing.
+- **Limitations vs `kairos-oracle`:** Estimate stochastic inputs rather than making reversible/irreversible timing recommendations.
 
-### [`pytest-dev/pluggy`](https://github.com/pytest-dev/pluggy)
-- **Role:** Hook-based microkernel plugin system for Python.
-- **Strength:** Clean separation of core contracts from domain plugins via entry points.
-- **Relevance:** Demonstrates why keeping `kairos-oracle` focused on a single deterministic responsibility yields better composability.
+### 4. `Gymnasium` (`Farama-Foundation/Gymnasium`)
+- **URL:** `https://github.com/Farama-Foundation/Gymnasium`
+- **Strengths:** Standard Markov Decision Process (MDP) environment interface for training RL agents on sequential stopping problems.
+- **Limitations vs `kairos-oracle`:** Requires training loops, compute budgets, and non-deterministic policies—overkill for deterministic pre-commit gating.
 
 ## Multi-Dimensional Comparison Matrix
 
-| Dimension | `kairos-oracle` | `langchain-ai/langgraph` | `crewAIInc/crewAI` | Ad-Hoc Prompt Scripts |
-| :--- | :--- | :--- | :--- | :--- |
-| Deterministic Output | Yes (repeatable) | Depends on node code | No (LLM-driven) | No |
-| Runtime Dependencies | Zero (stdlib-first) | Heavy SDK stack | Heavy SDK stack | Variable |
-| Offline / Zero-Egress | Yes (local-first) | Requires config | Typically cloud LLM | Typically cloud LLM |
-| CI/CD Exit-Code Gate | Built-in | Custom wrapper | Custom wrapper | Fragile |
-| Stdio MCP Ergonomics | Native / aligned | Via adapters | Via adapters | None |
-| Cold-Start Latency | Negligible | Moderate | Moderate–high | Network-bound |
-| Operational Complexity | Single local CLI | Full app runtime | Full app runtime | Low, unmaintainable |
+| Dimension | `kairos-oracle` | `QuantLib-Python` | `scipy.optimize` | `Statsmodels` / `Arch` | `Gymnasium` |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| **Zero External Runtime Deps** | Yes (`stdlib`) | No (C++) | No (NumPy/SciPy) | No (NumPy/SciPy) | No (NumPy) |
+| **Deterministic Timing Heuristics** | Yes (`kairos`) | No | Custom | No | No |
+| **One-Way / Two-Way Door Model** | Yes (`DoorType`) | No | No | No | No |
+| **Asymmetry-Risk Option Ranker** | Yes (`strategos`) | Financial payoff | Custom | No | Policy |
+| **Curated Strategic Maxim Oracle** | Yes (`oracle`) | No | No | No | No |
+| **Canonical SHA-256 Receipts** | Yes | No | No | No | No |
+| **Built-In Stdio MCP Server** | Yes (`2026-07-28`) | No | No | No | No |
+| **Black-Scholes / American Option PDEs** | No | Yes | Custom | No | No |
+| **GARCH / Time-Series Forecasting** | No | No | Limited | Yes | No |
+| **RL / MDP Policy Training** | No | No | No | No | Yes |
 
-## When to Choose Competitors Instead
+## When Competitors Are Strictly Superior
 
-- Choose [`langchain-ai/langgraph`](https://github.com/langchain-ai/langgraph) when you need durable, multi-step, stateful agent orchestration with checkpointing and human-in-the-loop interrupts.
-- Choose [`crewAIInc/crewAI`](https://github.com/crewAIInc/crewAI) when you want rapid role-based multi-agent prototyping backed by live LLMs.
-- Choose [`ray-project/ray`](https://github.com/ray-project/ray) when your workload requires distributed multi-node compute scheduling.
-- Choose [`microsoft/semantic-kernel`](https://github.com/microsoft/semantic-kernel) when standardizing on enterprise .NET/Python SDK ecosystems.
+- **Choose `QuantLib-Python`** when pricing real-world financial options, credit derivatives, or interest-rate curves using validated C++ quantitative models.
+- **Choose `SciPy` (`scipy.optimize`)** when implementing custom Least Squares Monte Carlo (LSM) real-options solvers or continuous backward-induction PDEs.
+- **Choose `Statsmodels` / `Arch`** when fitting historical return distributions, GARCH volatility models, or econometric forecasts.
+- **Choose `Gymnasium`** when formulating large-scale sequential stopping as an MDP and training reinforcement-learning policies.
 
-## Verified Primary Sources
+## Decision Summary
 
-1. `astral-sh/uv` — https://github.com/astral-sh/uv
-2. `astral-sh/ruff` — https://github.com/astral-sh/ruff
-3. `PyO3/pyo3` — https://github.com/PyO3/pyo3
-4. `pydantic/pydantic-core` — https://github.com/pydantic/pydantic-core
-5. `pydantic/pydantic-ai` — https://github.com/pydantic/pydantic-ai
-6. `FastMCP` — https://gofastmcp.com/
-7. `modelcontextprotocol/python-sdk` — https://github.com/modelcontextprotocol/python-sdk
-8. `langchain-ai/langgraph` — https://github.com/langchain-ai/langgraph
-9. `crewAIInc/crewAI` — https://github.com/crewAIInc/crewAI
-10. `microsoft/autogen` — https://github.com/microsoft/autogen
-11. `ray-project/ray` — https://github.com/ray-project/ray
-12. `microsoft/semantic-kernel` — https://github.com/microsoft/semantic-kernel
-13. `pytest-dev/pluggy` — https://github.com/pytest-dev/pluggy
-14. `standard-readme/standard-readme` — https://github.com/standard-readme/standard-readme
-15. `badges/shields` — https://github.com/badges/shields
+| Primary Goal | Recommended Tool | Why |
+| :--- | :--- | :--- |
+| Fast engineering timing & asymmetry-risk gate via CLI/MCP | `kairos-oracle` (`v0.1.1`) | Zero runtime deps, SHA-256 receipts, `DoorType` semantics |
+| Financial derivatives & American option pricing | `QuantLib-Python` | Validated quantitative finance library |
+| Custom numerical real-options simulation (LSM) | `SciPy` / `NumPy` | Flexible array-based scientific stack |
+| Volatility forecasting & econometric modeling | `Statsmodels` / `Arch` | Purpose-built time-series toolkits |
+| RL-based optimal stopping policies | `Gymnasium` | Standard MDP simulation interface |
 
-## Adoption & Migration Guidance
+## Frequently Asked Questions
 
-1. **Start as a Local Gate:** Run the CLI on sample inputs locally and verify deterministic exit codes and JSON output.
-2. **Integrate into CI/CD:** Add a lightweight step to your workflow without provisioning databases or API secrets.
-3. **Expose via Stdio MCP:** Register the MCP entrypoint in your agent harness to give coding agents bounded, auditable verification.
-4. **Combine with Orchestrators:** Use graph/flow frameworks to sequence multi-step work while keeping this tool as the deterministic check node.
+- **Does `kairos-oracle` price financial options or execute trades?** No. It uses deterministic urgency, information-gain, reversibility, and asymmetry heuristics for engineering and strategic decisions.
+- **Why include a deterministic maxim oracle (`consult_gracian_oracle`)?** Tag-based retrieval guarantees repeatable results with zero LLM latency, cost, or hallucination.
+- **Are results persisted to disk?** No. `kairos-oracle` is stateless; archive the emitted SHA-256 receipts externally if long-term retention is needed.
 
-## Evaluation Methodology
+## Primary Sources
 
-- Primary sources were reviewed across official GitHub repositories and documentation portals (2024–2026).
-- Comparison dimensions prioritize determinism, dependency footprint, offline capability, CI/CD exit-code ergonomics, MCP integration, cold-start latency, and operational complexity.
-- Non-goals and competitor strengths are documented explicitly so teams adopt the right tool for their workload.
+- `lballabio/QuantLib`: https://github.com/lballabio/QuantLib
+- `scipy/scipy`: https://github.com/scipy/scipy
+- `statsmodels/statsmodels`: https://github.com/statsmodels/statsmodels
+- `bashtage/arch`: https://github.com/bashtage/arch
+- `Farama-Foundation/Gymnasium`: https://github.com/Farama-Foundation/Gymnasium
+- Amazon 2015/2016 Shareholder Letters (One-Way / Two-Way Doors, 70% Rule context): https://www.aboutamazon.com/news/company-news/2016-letter-to-shareholders
 
-## Summary of Positioning
+## Research Methodology
 
-- **Best Fit:** Teams and AI agents needing fast, reproducible, offline verification with zero external runtime dependencies.
-- **Complement, Not Replacement:** Designed to run inside CI/CD pipelines and alongside orchestrators such as `langgraph` or `crewAI`.
-- **Key Differentiator:** Deterministic exit codes, explicit FMEA failure-mode documentation, and stdio MCP ergonomics.
+- Optimal-stopping, real-options, and reversibility frameworks were verified via targeted web searches.
+- All `kairos-oracle` symbols (`simulate_kairos_window`, `consult_gracian_oracle`, `score_strategos_matrix`, `compute_canonical_receipt`, `verify_canonical_receipt`, `DoorType`, `TimingAction`, `KairosSimulation`, `StrategicMaxim`, `StrategosOption`, `StrategosReport`) reflect the repository's `README.md`.
+- Zero unverified benchmark figures or synthetic speedups are claimed in this document.
+
+## Layer-by-Layer Positioning
+
+| Layer | `kairos-oracle` Role | Complementary Tool |
+| :--- | :--- | :--- |
+| Reversibility & Timing Heuristic | Core strength (`kairos`, `strategos`) | `kairos-oracle-mcp` in agent loops |
+| Historical Volatility Inputs | Out of scope | `Statsmodels` / `Arch` |
+| Numerical Real-Options PDEs | Out of scope | `QuantLib-Python` / `SciPy` |
+| Sequential RL Stopping | Out of scope | `Gymnasium` |
+
+## Related Documentation
+
+- [README](../README.md)
+- [Architecture](ARCHITECTURE.md)
+- [Specification](spec.md)
+- [Quickstart Example](../examples/quickstart.py)
+- [License](../LICENSE)
+
+## Glossary of Timing & Asymmetry Terms
+
+- **Kairos Window:** Opportune timing window modeled by `window_decay`, `info_gain`, and `reversibility`.
+- **One-Way Door (Type 1):** Irreversible or prohibitively costly decision requiring deliberate review.
+- **Two-Way Door (Type 2):** Reversible experimental decision suited for rapid execution (~70% info rule).
+- **Secretary Problem:** Classic discrete optimal-stopping problem solved by the `1/e ≈ 37%` observation threshold.
+- **Real Option:** Right—without obligation—to delay, expand, or abandon a project under uncertainty.
+- **Asymmetry Bonus:** Skewed payoff profile where capped downside unlocks disproportionate upside.
+- **Canonical Receipt:** Deterministic SHA-256 digest produced by `compute_canonical_receipt()` and verified via `verify_canonical_receipt()`.
+
+## Adoption Checklist
+
+1. Run `python examples/quickstart.py` to confirm `simulate_kairos_window`, `consult_gracian_oracle`, and `score_strategos_matrix` pass offline.
+2. Classify every candidate decision's `reversibility` before running `kairos-oracle`.
+3. Archive emitted SHA-256 receipts in your ADR or PR ledger when auditing consequential commitments.
+4. Escalate quantitative financial option pricing directly to `QuantLib-Python` or custom `SciPy` LSM models.
+
+## Maintenance & Re-Audit Cadence
+
+- Re-check `QuantLib-Python`, `SciPy`, `Statsmodels`, `Arch`, and `Gymnasium` ecosystem notes annually.
+- Verify `kairos-oracle` maintains zero external runtime dependencies on Python `3.11+` stdlib.
+- Keep `kairos-oracle-mcp` compliant with stdio JSON-RPC 2.0 (`protocolVersion: 2026-07-28`).
+
+## Comparison Summary: Decision Scope
+
+| Scope | Recommended Tool | Notes |
+| :--- | :--- | :--- |
+| Engineering timing & canary vs. cutover ranking | `kairos-oracle` | Zero deps, SHA-256 receipts, MCP |
+| Financial derivatives & American options | `QuantLib-Python` | Validated C++ quantitative finance |
+| Custom numerical LSM real-options PDEs | `SciPy` / `NumPy` | Flexible array-based modeling |
+| Time-series volatility forecasting | `Statsmodels` / `Arch` | Econometric GARCH/ARIMA tools |
